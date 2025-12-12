@@ -1,0 +1,69 @@
+/* responsive.css - reglas base para hacer la aplicación responsive */
+:root{
+  --max-width:1200px;
+  --gap:16px;
+}
+
+/* Contenedor centrado y fluido */
+.container{
+  width:100%;
+  max-width:var(--max-width);
+  margin:0 auto;
+  padding:0 16px;
+  box-sizing:border-box;
+}
+
+/* Tipografía y espaciados */
+body{font-family:Arial, Helvetica, sans-serif; line-height:1.4; color:#222;}
+h1,h2,h3{margin:0 0 0.5rem 0}
+
+/* Formularios y botones responsivos */
+input, select, textarea, button{font-size:1rem;}
+form .form-group{display:block; margin-bottom:0.75rem;}
+form label{display:block; margin-bottom:0.35rem; font-weight:600}
+input[type="text"], input[type="date"], input[type="number"], select, textarea{
+  width:100%;
+  padding:8px 10px;
+  box-sizing:border-box;
+  border:1px solid #ccc;
+  border-radius:4px;
+}
+button.btn-generar, .btn-export{display:inline-block; padding:8px 12px; border-radius:4px; text-decoration:none;}
+
+/* Tablas adaptables: permitir scroll horizontal en pantallas pequeñas */
+.results-table, .table-responsive{width:100%; overflow-x:auto;-webkit-overflow-scrolling:touch;}
+.results-table table, .table-responsive table{width:100%; border-collapse:collapse; min-width:600px;}
+.results-table th, .results-table td{padding:8px; border:1px solid #e0e0e0; text-align:left}
+
+/* Layouts flexibles */
+.row{display:flex; flex-wrap:wrap; gap:var(--gap);}
+.col{flex:1 1 0; min-width:0}
+.col-50{flex:1 1 50%;}
+
+/* Ajustes visuales */
+.page-header{display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:16px}
+.page-header h1{font-size:1.25rem}
+
+/* Menores anchos */
+@media (max-width: 768px){
+  .col-50{flex:1 1 100%;}
+  .page-header{flex-direction:column; align-items:flex-start}
+  .page-header h1{font-size:1.1rem}
+  .results-table table{min-width:480px}
+}
+
+@media (max-width: 480px){
+  body{font-size:14px}
+  h1{font-size:1.1rem}
+  .container{padding:0 12px}
+  .results-table table{min-width:420px}
+  button.btn-generar, .btn-export{width:100%; text-align:center}
+}
+
+/* Utilities */
+.text-center{text-align:center}
+.muted{color:#666}
+
+/* Small helper for hiding on mobile */
+.hide-mobile{display:inline}
+@media (max-width:480px){.hide-mobile{display:none}}

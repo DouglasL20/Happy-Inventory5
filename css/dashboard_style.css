@@ -1,0 +1,284 @@
+:root {
+    /* Colores y Fondo (Light Pastel Theme) */
+    --dash-bg: #ffffff; /* Fondo general de la página */
+    --dash-surface: #fefefe; /* Fondo de las tarjetas/elementos */
+    --dash-primary: #a8dadc; /* Pastel blue primario */
+    --dash-text: #333333; /* Color de texto oscuro */
+
+    --dash-radius: 16px; /* Radio de las esquinas */
+
+    /* Colores para Tarjetas de Estado (Light Theme) */
+    --color-warning: #FFB300; /* Ámbar/Naranja (Stock Bajo) */
+    --color-success: #66BB6A; /* Verde claro (Inventario) */
+    --color-info: #42A5F5; /* Azul claro (Ventas) */
+    --color-secondary: #90A4AE; /* Gris slate (Unidades Stock) */
+}
+
+/* Fondo del body */
+body {
+    background: var(--dash-bg);
+}
+
+/* ------------------------------------------------------------------------------------------ */
+/* ESTILOS GENERALES Y LAYOUT */
+/* ------------------------------------------------------------------------------------------ */
+
+/* Contenedor principal del dashboard (clase que envuelve todo el contenido) */
+.stats-section {
+    padding: 30px;
+    background-color: var(--dash-bg);
+    min-height: 100vh;
+}
+
+/* Títulos */
+h2 {
+    color: var(--dash-text);
+    font-size: 2rem;
+    margin-bottom: 40px;
+    text-align: center;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Header Card */
+.dashboard-header {
+    background: var(--dash-surface);
+    border-radius: var(--dash-radius);
+    padding: 25px;
+    border: 1px solid #e9ecef;
+    margin-bottom: 40px;
+    text-align: center;
+    transition: all 0.3s ease;
+    animation: fadeInUp 0.6s ease-out forwards;
+}
+
+.dashboard-header:hover {
+    background: #f1f3f4;
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+.dashboard-header h1 {
+    color: var(--dash-text);
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.dashboard-header p {
+    color: var(--dash-text);
+    font-size: 1.1rem;
+    font-weight: 400;
+}
+
+/* Animaciones */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes scaleIn {
+    from {
+        transform: scale(0.9);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* Contenedor del GRID: stats-grid */
+.stats-grid {
+    display: grid;
+    /* Configuración para 3 columnas principales y se adapta */
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* ------------------------------------------------------------------------------------------ */
+/* ESTILOS DE LA TARJETA (STAT-CARD) - NEUMORFISMO OSCURO */
+/* ------------------------------------------------------------------------------------------ */
+
+/* La tarjeta stat-card (Sin Sombras) */
+.stat-card {
+    background: var(--dash-surface);
+    border-radius: var(--dash-radius);
+    padding: 25px;
+    border: 1px solid #e9ecef;
+    transition: all 0.3s ease;
+    min-height: 150px;
+    overflow: hidden;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+/* Efecto de hover simple */
+.stat-card:hover {
+    background: #f1f3f4;
+}
+
+/* ------------------------------------------------------------------------------------------ */
+/* ESTILOS DE COMPONENTES INTERNOS */
+/* ------------------------------------------------------------------------------------------ */
+
+/* Título de la tarjeta */
+.stat-header h3 {
+    color: var(--dash-text);
+    font-size: 1.1rem;
+    font-weight: 500;
+    margin-bottom: 10px;
+}
+
+/* El Número de la Métrica */
+.stat-number {
+    background: var(--dash-bg);
+    border-radius: 10px;
+    padding: 10px 15px;
+    margin: 10px 0;
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: #007bff; /* Mejor contraste */
+}
+
+/* El Ícono */
+.stat-icon {
+    font-size: 1.8rem;
+    margin-top: 10px;
+    color: var(--dash-primary);
+}
+
+/* ------------------------------------------------------------------------------------------ */
+/* COLORES DINÁMICOS PARA ÍCONOS SEGÚN ESTADO */
+/* ------------------------------------------------------------------------------------------ */
+/* Los colores de los íconos ahora usan las versiones claras para el modo oscuro */
+
+.stat-card.warning .stat-icon {
+    color: var(--color-warning); /* Ámbar */
+}
+
+.stat-card.success .stat-icon {
+    color: var(--color-success); /* Verde claro */
+}
+
+.stat-card.info .stat-icon {
+    color: var(--color-info); /* Azul claro */
+}
+
+.stat-card.secondary .stat-icon {
+    color: var(--color-secondary); /* Gris slate */
+}
+
+/* Estilo para la tarjeta del gráfico */
+.stat-card.chart-placeholder .stat-number {
+    font-size: 1.2rem;
+    font-weight: 400;
+    color: var(--dash-text);
+    height: 100%;
+    /* Eliminar el box-shadow interno del número y el fondo para que el gráfico se vea bien */
+    box-shadow: none;
+    background: none;
+    padding: 0;
+}
+.stat-card.chart-placeholder {
+    min-height: 200px;
+}
+
+/* ------------------------------------------------------------------------------------------ */
+/* RESPONSIVE DESIGN */
+/* ------------------------------------------------------------------------------------------ */
+
+@media (max-width: 768px) {
+    .stats-section {
+        padding: 20px;
+    }
+
+    .dashboard-header {
+        padding: 20px;
+        margin-bottom: 30px;
+    }
+
+    .dashboard-header h1 {
+        font-size: 2rem;
+        letter-spacing: 1px;
+    }
+
+    .dashboard-header p {
+        font-size: 1rem;
+    }
+
+    h2 {
+        font-size: 1.5rem;
+        margin-bottom: 30px;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .stat-card {
+        padding: 20px;
+        min-height: 140px;
+    }
+
+    .stat-number {
+        font-size: 1.8rem;
+    }
+
+    .stat-icon {
+        font-size: 1.5rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .stats-section {
+        padding: 15px;
+    }
+
+    .dashboard-header {
+        padding: 15px;
+    }
+
+    .dashboard-header h1 {
+        font-size: 1.5rem;
+    }
+
+    .dashboard-header p {
+        font-size: 0.9rem;
+    }
+
+    h2 {
+        font-size: 1.2rem;
+    }
+
+    .stat-card {
+        padding: 15px;
+        min-height: 120px;
+    }
+
+    .stat-number {
+        font-size: 1.5rem;
+    }
+
+    .stat-header h3 {
+        font-size: 1rem;
+    }
+
+    .stat-icon {
+        font-size: 1.3rem;
+    }
+}

@@ -1,0 +1,199 @@
+
+:root {
+    --color-bg-dark: #2929dad5;
+    --color-primary-blue: #0077ff;
+    --color-accent-teal: #00e0b7;
+    --color-white: #ffffff;
+    --color-text-light: #f0f0f0;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* --- Estilo del Fondo y Cuerpo --- */
+body {
+    background: var(--color-bg-dark); 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+   background-image:url('../img/fondo-medio-tono-azul-.avif');
+    background-size: cover; 
+    background-position: center; 
+    background-repeat: no-repeat; 
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    
+    
+}
+
+/* --- Contenedor Principal (Glassmorphism) --- */
+.login-container {
+    display: flex;
+    width: 850px;
+    height: 500px; 
+    border-radius: 20px;
+    padding: 10px;
+   
+    
+    /* El MÁGICO efecto Glassmorphism */
+    background: rgba(43, 38, 38, 0);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(32, 15, 15, 0.18);
+    
+    overflow: hidden; 
+}
+
+/* --- Sección Izquierda  --- */
+.login-art {
+    flex: 1; 
+    padding: 40px;
+    background:rgba(53, 49, 49, 0.096); 
+    color: var(--color-text-light);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    border-radius: 15px 0 0 15px;
+}
+
+.system-title {
+    font-size: 1.8em;
+    margin-bottom: 5px;
+}
+
+.system-subtitle {
+    font-size: 1.2em;
+    font-weight: 300;
+    margin-bottom: 15px;
+    color: var(--color-accent-teal);
+}
+
+.system-tagline {
+    font-size: 0.9em;
+    font-style: italic;
+    opacity: 0.8;
+}
+
+.inventory-graphic {
+    margin-top: 30px;
+    color: var(--color-accent-teal);
+    
+    
+}
+.inventory-graphic .fa-boxes { margin-right: 15px; }
+
+
+/* --- Sección Derecha  --- */
+.login-form {
+    flex: 1;
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.05); 
+    border-radius: 0 15px 15px 0;
+}
+
+.form-header {
+    text-align: center;
+    margin-bottom: 30px;
+    color: var(--color-white);
+}
+
+.form-header i {
+    color: var(--color-accent-teal);
+    margin-bottom: 10px;
+}
+
+.form-header h3 {
+    font-size: 1.5em;
+    font-weight: 600;
+}
+
+
+.input-group {
+    display: flex;
+    align-items: center;
+    margin-bottom: 20px;
+    background: var(--color-white);
+    
+    border-radius: 8px;
+    padding: 10px 15px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.input-group i {
+    color: #999;
+    margin-right: 15px;
+    font-size: 1.1em;
+}
+
+.input-group input {
+    flex-grow: 1;
+    border: none;
+    outline: none;
+    padding: 5px 0;
+    font-size: 1em;
+    background: transparent;
+    color: #333;
+}
+
+.input-group input::placeholder {
+    color: #aaa;
+}
+
+/* --- Botón de Ingreso --- */
+.btn-ingresar {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.1em;
+    font-weight: bold;
+    color: var(--color-white);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    
+
+    background: linear-gradient(90deg, #58df6a 0%, #1df0c9b6 100%);
+    box-shadow: 0 4px 15px rgba(0, 224, 183, 0.61);
+}
+
+.btn-ingresar:hover {
+    opacity: 0.9;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 224, 183, 0.6);
+}
+
+/* --- Pie de Formulario --- */
+.form-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 20px;
+    font-size: 0.9em;
+    color: var(--color-text-light);
+}
+
+.form-footer a {
+    color: var(--color-text-light);
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.form-footer a:hover {
+    color: var(--color-accent-teal);
+    text-decoration: underline;
+}
+
+.remember-me input[type="checkbox"] {
+    margin-right: 5px;
+    accent-color: var(--color-accent-teal); 
+}

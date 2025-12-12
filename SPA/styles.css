@@ -1,0 +1,513 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap');
+
+/* --- PALETA DE COLORES PASTEL --- */
+:root { 
+    --neon-amarillo-1: #FFF1B8; /* pastel yellow */
+    --neon-amarillo-2: #FFE7A3; /* lighter pastel */
+    --neon-azul-1: #8FBFE0; /* pastel blue */
+    --neon-azul-2: #BFDFF7; /* lighter pastel blue */
+
+    --fondo-oscuro: #0a1018; 
+    --fondo-tarjeta: #111b29;
+    --texto-blanco: #ffffff;
+    --texto-gris: #bfcad0;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    background-color: var(--fondo-oscuro); 
+    color: var(--texto-blanco); 
+    line-height: 1.6;
+}
+
+h1, h2, h3 {
+    font-weight: 700;
+    color: var(--texto-blanco);
+}
+
+/* --- CABECERA (Fondo Borroso con ::before) --- */
+.ContenidoCabecera {
+    position: sticky; 
+    top: 0;
+    z-index: 1000;
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid var(--neon-azul-1);
+    box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+    overflow: hidden; 
+}
+
+.ContenidoCabecera::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background-image: url('images/Background.jpg');
+    background-size: cover;
+    background-position: center top;
+    filter: blur(8px); /* Efecto borroso */
+    z-index: -1; 
+}
+
+.ContenidoCabecera::after {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background-color: rgba(10, 16, 24, 0.7);
+    z-index: -1;
+}
+
+.MarcaPagina { 
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.LogoPagina {
+    height: 40px;
+    width: 40px;
+    box-shadow: 0 2px 6px rgba(143,191,224,0.12);
+}
+
+.TituloPrincipal {
+    font-size: 1.2em; 
+    color: var(--neon-amarillo-1);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin: 0;
+}
+
+.MenuPrincipal {
+    flex-grow: 1;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.MenuPrincipal ul {
+    display: flex;
+    list-style: none;
+    gap: 30px; 
+    margin: 0;
+    padding: 0;
+}
+
+.MenuPrincipal a {
+    text-decoration: none;
+    color: var(--texto-blanco); 
+    font-size: 0.95em;
+    font-weight: 600;
+    transition: color 0.3s ease;
+}
+
+.MenuPrincipal a:hover {
+    color: var(--neon-azul-2);
+}
+
+.EnlaceLogin {
+    border: 1px solid var(--neon-azul-1);
+    padding: 5px 15px;
+    border-radius: 20px;
+    background: rgba(143, 191, 224, 0.12);
+}
+
+/* --- SECCIÓN HÉROE --- */
+.SeccionHeroeAnimada {
+    background: linear-gradient(rgba(10, 16, 24, 0.85), rgba(10, 16, 24, 0.7)), url('../Pagina/images/pexels-photo-531880.jpeg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 100px 20px;
+}
+
+.ContenidoHeroe {
+    max-width: 900px;
+}
+
+.TituloAnimado {
+    font-size: 2.8em;
+    margin-bottom: 30px;
+    animation: fadeInUp 1s ease-out forwards;
+}
+
+.TextoNeon {
+    color: var(--neon-amarillo-1);
+}
+
+.IntroTexto h3 {
+    color: var(--neon-azul-2);
+    margin-top: 25px;
+    font-size: 1.2em;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.IntroTexto p {
+    color: var(--texto-gris);
+    margin-bottom: 15px;
+    font-size: 1em;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.TextoAnimado {
+    animation: fadeInUp 1s ease-out 0.5s forwards;
+    opacity: 0;
+}
+
+.BotonAccionAnimado {
+    display: inline-block;
+    margin-top: 40px;
+    background-color: transparent;
+    color: var(--neon-azul-1);
+    padding: 15px 50px;
+    border: 2px solid var(--neon-azul-1);
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 1.1em;
+    transition: all 0.3s;
+    opacity: 0;
+    animation: fadeInUp 1s ease-out 1s forwards;
+}
+
+.BotonAccionAnimado:hover {
+    background-color: var(--neon-azul-1);
+    color: var(--fondo-oscuro);
+}
+
+/* --- CARACTERÍSTICAS --- */
+.SeccionTresColumnas {
+    padding: 80px 10%;
+    text-align: center;
+}
+
+.LogoSeccionContainer {
+    margin-bottom: 30px;
+}
+
+.LogoSistemaGrande {
+    width: 120px;
+    height: auto;
+    box-shadow: 0 6px 14px rgba(0,0,0,0.12);
+}
+
+.TituloSeccion {
+    font-size: 2.5em;
+    margin-bottom: 50px;
+}
+
+.GridTarjetas {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 30px;
+}
+
+.ColumnaIcono h3 {
+    font-size: 1.2em;
+    margin: 15px 0;
+    color: var(--neon-amarillo-1);
+}
+
+.ColumnaIcono p {
+    color: var(--texto-gris);
+    font-size: 0.9em;
+}
+
+/* --- NUEVOS ESTILOS: ESQUEMA DE FUNCIONAMIENTO --- */
+.SeccionEsquema {
+    padding: 50px 10%;
+    text-align: center;
+}
+
+.TituloEsquema {
+    font-size: 2em;
+    margin-bottom: 30px;
+    color: var(--neon-azul-2);
+}
+
+.ContenedorImagenGrande {
+    max-width: 1000px; /* Ancho máximo */
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.ImagenEsquema {
+    width: 100%;
+    /* Dimensiones sugeridas para un esquema (proporción 16:9 o 4:3, ejemplo 800x450) */
+    min-height: 450px; 
+    background-color: #202c3d; /* Color temporal para visualizar el espacio */
+    border: 2px dashed var(--neon-amarillo-1);
+    border-radius: 10px;
+}
+
+.LeyendaEsquema {
+    margin-top: 15px;
+    font-style: italic;
+    color: var(--texto-gris);
+}
+
+/* --- ESTILO NEOM CARD --- */
+.NeomCard {
+    background: var(--fondo-tarjeta);
+    border: 1px solid var(--neon-azul-1);
+    box-shadow: 0 6px 14px rgba(0,0,0,0.12);
+    padding: 30px;
+    border-radius: 15px;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.NeomCard:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 24px rgba(0,0,0,0.12);
+    border-color: var(--neon-amarillo-1);
+}
+
+/* --- EQUIPO --- */
+.SeccionEquipo {
+    padding: 80px 10%;
+    text-align: center;
+}
+
+.MiembrosEquipo {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+    list-style: none;
+    margin-top: 40px;
+}
+
+.TarjetaMiembro {
+    width: 280px;
+    text-align: center;
+    padding: 30px 20px;
+}
+
+.AvatarMiembro {
+    width: 100px;
+    height: 100px;
+    background-color: var(--fondo-oscuro);
+    border: 2px solid var(--neon-azul-1);
+    box-shadow: 0 6px 14px rgba(0,0,0,0.12);
+    border-radius: 50%;
+    margin: 0 auto 20px auto;
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%23FFF1B8"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>');
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 60%;
+}
+
+.DescripcionMiembro {
+    margin-top: 10px;
+    font-size: 0.85em;
+    color: var(--texto-gris);
+    line-height: 1.4;
+}
+
+.RolMiembro {
+    color: var(--neon-amarillo-2);
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+/* --- NUEVOS ESTILOS: FOTO DE GRUPO --- */
+.SeccionFotoGrupo {
+    padding: 50px 10%;
+    text-align: center;
+}
+
+.TituloFotoGrupo {
+    font-size: 2em;
+    margin-bottom: 30px;
+    color: var(--neon-amarillo-2);
+}
+
+.ContenedorImagenGrupo {
+    max-width: 900px; /* Ancho máximo */
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.ImagenGrupo {
+    width: 100%;
+    /* Dimensiones sugeridas para una foto de grupo (proporción 4:3, ejemplo 800x600) */
+    min-height: 500px; 
+    background-color: #202c3d; /* Color temporal para visualizar el espacio */
+    border: 2px solid var(--neon-azul-1);
+    border-radius: 10px;
+}
+
+.LeyendaEquipo {
+    margin-top: 15px;
+    font-style: italic;
+    color: var(--texto-gris);
+}
+
+
+/* --- LOGIN Y DEMO --- */
+.SeccionDemo, .SeccionLogin {
+    padding: 80px 10%;
+    display: flex;
+    justify-content: center;
+}
+
+.ContenedorFormulario, .ContenedorLoginSimple {
+    width: 100%;
+    max-width: 600px;
+    text-align: center;
+}
+
+.ContenedorFormulario h2 { color: var(--neon-amarillo-1); }
+.DescripcionDemo { color: var(--texto-gris); margin-bottom: 30px; }
+
+.GrupoInputNeon {
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+.GrupoInputNeon label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--neon-azul-2);
+    font-weight: bold;
+}
+
+.GrupoInputNeon input {
+    width: 100%;
+    padding: 12px;
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid var(--neon-azul-1);
+    color: var(--texto-blanco);
+    border-radius: 5px;
+    outline: none;
+}
+
+.GrupoInputNeon input:focus {
+    border-color: var(--neon-amarillo-1);
+    box-shadow: 0 4px 10px rgba(143,191,224,0.08);
+}
+
+.BotonNeon {
+    width: 100%;
+    padding: 15px;
+    background-color: var(--neon-amarillo-1);
+    color: #000;
+    border: none;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s;
+    box-shadow: 0 6px 14px rgba(0,0,0,0.08);
+}
+
+.BotonNeon:hover {
+    background-color: var(--neon-amarillo-2);
+    box-shadow: 0 8px 18px rgba(0,0,0,0.08);
+}
+
+.BotonNeonAzulGrande {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 15px 50px;
+    background-color: transparent;
+    color: var(--neon-azul-1);
+    border: 2px solid var(--neon-azul-1);
+    border-radius: 50px;
+    font-weight: bold;
+    font-size: 1.2em;
+    text-decoration: none;
+    box-shadow: 0 6px 14px rgba(0,0,0,0.08);
+    transition: all 0.3s;
+}
+
+.BotonNeonAzulGrande:hover {
+    background-color: var(--neon-azul-1);
+    color: #000;
+    box-shadow: 0 10px 22px rgba(0,0,0,0.1);
+    transform: scale(1.05);
+}
+
+/* --- FOOTER --- */
+.PiePagina {
+    background-color: #05080c;
+    padding: 50px 10%;
+    text-align: center;
+    border-top: 1px solid var(--neon-azul-1);
+    box-shadow: 0 -4px 12px rgba(143,191,224,0.06);
+}
+
+.RedesSocialesFooter {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    margin: 30px 0;
+}
+
+.RedesSocialesFooter a img {
+    width: 30px;
+    height: 30px;
+    transition: transform 0.3s, filter 0.3s;
+    filter: brightness(0) invert(1); 
+}
+
+.RedesSocialesFooter a:hover img {
+    transform: scale(1.2) rotate(5deg);
+    filter: none;
+}
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- BOTÓN VOLVER ARRIBA (scripts.js) --- */
+#BotonVolverArriba {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background-color: var(--neon-azul-1);
+    color: #fff;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    text-align: center;
+    line-height: 50px;
+    font-size: 1.5em;
+    text-decoration: none;
+    box-shadow: 0 6px 14px rgba(0,0,0,0.12);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s, visibility 0.3s;
+    z-index: 2000;
+}
+
+#BotonVolverArriba:hover {
+    background-color: var(--neon-azul-2);
+}
+
+/* --- RESPONSIVE --- */
+@media (max-width: 900px) {
+    .ContenidoCabecera { flex-direction: column; gap: 15px; }
+    .MenuPrincipal ul { gap: 15px; font-size: 0.9em; flex-wrap: wrap; justify-content: center; }
+    .GridTarjetas { grid-template-columns: 1fr; }
+    .ImagenEsquema, .ImagenGrupo {
+        min-height: 250px; /* Reducción de altura en móviles */
+    }
+}

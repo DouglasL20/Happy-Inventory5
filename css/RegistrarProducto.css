@@ -1,0 +1,93 @@
+
+:root {
+    --color-principal: #007bff; 
+    --color-fondo: #f4f7f6;   
+    --color-texto: #333;       
+    --color-sombra: rgba(0, 0, 0, 0.1);
+    --color-borde-input: #ccc;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--color-fondo);
+    color: var(--color-texto);
+
+    margin: 0;
+    padding: 30px; 
+    min-height: 100vh;
+}
+
+h1 {
+    font-weight: 250;
+     background-color: white;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px var(--color-sombra);
+    color: var(--color-principal);
+    margin-bottom: 30px;
+  
+}
+
+form {
+    background-color: white;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px var(--color-sombra);
+    width: 90%; 
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+
+@media (min-width: 768px) {
+    form {
+        width: 45%;
+    
+        margin-left: 0;
+    }
+}
+
+
+input[type="text"],
+input[type="number"],
+select[name="categoria"] {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid var(--color-borde-input);
+    border-radius: 6px;
+    box-sizing: border-box;
+    font-size: 1em;
+    color: var(--color-texto);
+    transition: border-color 0.3s, box-shadow 0.3s;
+    outline: none;
+}
+
+input[type="text"]:focus,
+input[type="number"]:focus {
+    border-color: var(--color-principal);
+    box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.2);
+}
+
+
+button[type="submit"] {
+    background-color: var(--color-principal);
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 6px;
+    font-size: 1.1em;
+    font-weight: 600;
+    cursor: pointer;
+    width: 30%;
+    margin-top: 10px;
+    transition: background-color 0.3s, transform 0.1s;
+}
+
+button[type="submit"]:hover {
+    background-color: #0056b3;
+}
+
+button[type="submit"]:active {
+    transform: scale(0.99);
+}

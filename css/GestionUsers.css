@@ -1,0 +1,161 @@
+
+
+:root {
+    /* Colores y Fondo (Light Pastel Theme) */
+    --color-primary: #a8dadc; /* Pastel blue primario */
+    --color-primary-light: #42A5F5; /* Azul claro */
+    --color-accent: #FFC107; /* Ámbar */
+    --color-danger: #D32F2F; /* Rojo */
+    --color-text: #333333; /* Texto oscuro */
+    --color-background: #ffffff; /* Fondo blanco */
+    --color-card-bg: #fefefe; /* Fondo de tarjetas */
+    --border-radius: 16px;
+    /* No shadows */
+}
+
+body {
+    background-color: var(--color-background);
+    font-family: 'Roboto', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: var(--color-text);
+    margin: 20px;
+    padding: 20px;
+}
+
+h1 {
+    color: var(--color-primary);
+    border-bottom: 2px solid var(--color-primary-light);
+    padding-bottom: 10px;
+    margin-top: 40px;
+    margin-bottom: 25px;
+    font-weight: 500;
+}
+
+
+
+form {
+    display: flex;
+    flex-wrap: wrap; 
+    gap: 15px; 
+    background-color: var(--color-card-bg);
+    padding: 25px;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-soft);
+    margin-bottom: 40px;
+}
+
+
+input[type="text"],
+input[type="email"],
+input[type="password"], 
+select[name="rol_id"] {
+    flex: 1 1 100%; 
+    padding: 12px;
+    border: 1px solid #E0E0E0;
+    border-radius: 4px;
+    font-size: 1rem;
+    transition: border-color 0.3s;
+}
+
+@media (min-width: 768px) {
+    input[type="text"],
+    input[type="email"],
+    input[type="password"], 
+    select[name="rol_id"] {
+        flex: 1 1 calc(33.33% - 10px); 
+    }
+}
+
+
+input:focus {
+    border-color: var(--color-primary);
+    outline: none;
+}
+
+button[type="submit"] {
+    background-color: var(--color-primary);
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 4px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    flex: 1 1 100%; 
+}
+
+button[type="submit"]:hover {
+    background-color: var(--color-primary-light);
+}
+
+
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    background-color: var(--color-card-bg);
+    border-radius: var(--border-radius);
+    border: 1px solid #e9ecef;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    animation: fadeInUp 0.8s ease-out forwards;
+}
+
+table:hover {
+    background: #f1f3f4;
+}
+
+thead tr {
+    background-color: var(--color-primary);
+    color: white;
+}
+
+th, td {
+    padding: 15px;
+    text-align: left;
+    border-bottom: 1px solid #EEEEEE;
+    font-size: 0.95rem;
+}
+
+tbody tr:nth-child(even) {
+    background-color: #F8F8F8; 
+}
+
+tbody tr:hover {
+    background-color: #E3F2FD; 
+}
+
+
+th a {
+    text-decoration: none;
+    padding: 6px 10px;
+    border-radius: 4px;
+    font-weight: 500;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+
+th a[href*="update"] {
+    background-color: var(--color-accent);
+    color: var(--color-text);
+}
+
+th a[href*="update"]:hover {
+    background-color: #FFD740;
+}
+
+
+th a[href*="delete"] {
+    background-color: var(--color-danger);
+    color: white;
+}
+
+th a[href*="delete"]:hover {
+    background-color: #EF5350;
+}
+#mostrar {
+    margin-top: 15px;
+    font-size: 1rem;
+    color: var(--color-primary);
+}   
